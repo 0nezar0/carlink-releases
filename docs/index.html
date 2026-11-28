@@ -589,7 +589,7 @@ var root=document.documentElement, toolbar=document.getElementById("gallery-tool
 var items=[], filtered=[], selected="all", query="", cursor=0, pageSize=48, lang=root.lang==="en"?"en":"ar";
 function titleFor(a,s){return stateNames[a+"/"+s]||s.replace(/-/g," ")}
 function textFor(a,s,c,t){var name=titleFor(a,s), area=areaNames[a]||[a,a];if(lang==="en")return "Shows "+name+" in the "+area[1]+" area.";return "لقطة من قسم "+area[0]+" تعرض حالة «"+name+"»."}
-function readItem(p){var a=p.split("/")[0],file=p.split("/")[1],stem=file.replace(/\\.webp$/,"").slice(a.length+1),theme=stem.slice(stem.lastIndexOf("_")+1),core=stem.slice(0,-(theme.length+1)),cfg="",state=core;for(var i=0;i<configs.length;i++){var tail="_"+configs[i];if(core.endsWith(tail)){cfg=configs[i];state=core.slice(0,-tail.length);break}}return {path:p,area:a,state:state,config:cfg,theme:theme}}
+function readItem(p){var a=p.split("/")[0],file=p.split("/")[1],stem=file.replace(/\.webp$/,"").slice(a.length+1),theme=stem.slice(stem.lastIndexOf("_")+1),core=stem.slice(0,-(theme.length+1)),cfg="",state=core;for(var i=0;i<configs.length;i++){var tail="_"+configs[i];if(core.endsWith(tail)){cfg=configs[i];state=core.slice(0,-tail.length);break}}return {path:p,area:a,state:state,config:cfg,theme:theme}}
 function make(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
 function renderToolbar(){
  toolbar.replaceChildren();
