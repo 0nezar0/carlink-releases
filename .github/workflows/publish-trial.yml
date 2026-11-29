@@ -96,21 +96,25 @@ jobs:
           aapt=$(find "$sdk/build-tools" -name aapt -type f | sort -V | tail -1)
           test -x "$signer"
           test -x "$aapt"
-          certs=$("$signer" verify --print-certs "$APK")
-          mapfile -t digests < <(sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([0-9a-fA-F]{64})$/\1/p' <<< "$certs")
-          [[ "${#digests[@]}" == 1 ]]
-          [[ "${digests[0],,}" == "$EXPECTED_CERT" ]]
-          badging=$("$aapt" dump badging "$APK")
-          package=$(grep '^package:' <<< "$badging")
-          [[ "$package" == *"name='com.carlink.app.hudtest'"* ]]
-          [[ "$package" == *"versionCode='$VERSION_CODE'"* ]]
-          [[ "$package" == *"versionName='$VERSION_NAME'"* ]]
+          fail() { echo "::error::$*"; exit 1; }
+          certs=$("$signer" verify --print-certs "$APK") || fail "APK signature verification failed"
+          # Recent apksigner prints "V2 Signer:" / "V3 Signer:"; older tools print "Signer #1".
+          # Accept both formats, but require exactly one distinct certificate, equal to the pinned key.
+          mapfile -t digests < <(sed -nE 's/^(Signer #[0-9]+|V[0-9]+(\.[0-9]+)? Signer( #[0-9]+)?):? certificate SHA-256 digest: ([0-9a-fA-F]{64})[[:space:]]*$/\4/p' <<< "$certs" | tr '[:upper:]' '[:lower:]' | sort -u)
+          [[ "${#digests[@]}" == 1 ]] || fail "Expected one distinct APK signer certificate"
+          [[ "${digests[0]}" == "$EXPECTED_CERT" ]] || fail "APK signer does not match the pinned certificate"
+          echo "APK signer verified"
+          badging=$("$aapt" dump badging "$APK") || fail "Cannot read APK manifest"
+          package=$(grep '^package:' <<< "$badging") || fail "Missing APK package metadata"
+          [[ "$package" == *"name='com.carlink.app.hudtest'"* ]] || fail "Unexpected APK package"
+          [[ "$package" == *"versionCode='$VERSION_CODE'"* ]] || fail "Unexpected APK versionCode"
+          [[ "$package" == *"versionName='$VERSION_NAME'"* ]] || fail "Unexpected APK versionName"
           if grep -q '^application-debuggable' <<< "$badging"; then
-            echo "::error::Debuggable APK"; exit 1
+            fail "Debuggable APK"
           fi
           files=$(unzip -Z1 "$APK")
-          grep -qE '^lib/arm64-v8a/[^/]+\.so$' <<< "$files"
-          grep -qE '^lib/armeabi-v7a/[^/]+\.so$' <<< "$files"
+          grep -qE '^lib/arm64-v8a/[^/]+\.so$' <<< "$files" || fail "Missing arm64-v8a native libraries"
+          grep -qE '^lib/armeabi-v7a/[^/]+\.so$' <<< "$files" || fail "Missing armeabi-v7a native libraries"
           (cd "$(dirname "$APK")"; sha256sum "$(basename "$APK")" > "$(basename "$APK").sha256"; sha256sum -c "$(basename "$APK").sha256")
           echo "Verified $VERSION_NAME (versionCode $VERSION_CODE), source $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
 
