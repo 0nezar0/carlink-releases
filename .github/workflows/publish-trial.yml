@@ -1,0 +1,161 @@
+# Manual, opt-in publication of a verified CarLink trial build.
+# Configure CARLINK_SOURCE_ACTIONS_READ_TOKEN as an Actions secret in THIS repository.
+# It needs only Actions: read and Contents: read on 0nezar0/CarLink-Changan.
+# The destination uses its own short-lived GITHUB_TOKEN; no cross-repo write token.
+name: Publish CarLink trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Trial version without v (e.g. 1.7.17)'
+        required: true
+        type: string
+      run_id:
+        description: 'Successful Build CarLink workflow run ID'
+        required: true
+        type: string
+      notes:
+        description: 'Optional release notes for drivers'
+        required: false
+        type: string
+      publish:
+        description: 'Publish after verification (unchecked = verify only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carlink-trial-publish
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    if: github.repository == '0nezar0/carlink-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      SOURCE: 0nezar0/CarLink-Changan
+      VERSION: ${{ inputs.version }}
+      RUN_ID: ${{ inputs.run_id }}
+      EXPECTED_CERT: 4b194c0c5d3f25bb65927771c30e5a78bb57a4aca1e85babd763b03dd9554a6b
+    steps:
+      - name: Validate inputs and download the exact successful build
+        env:
+          GH_TOKEN: ${{ secrets.CARLINK_SOURCE_ACTIONS_READ_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          test -n "$GH_TOKEN" || { echo "::error::Configure CARLINK_SOURCE_ACTIONS_READ_TOKEN"; exit 1; }
+          run=$(gh api "repos/$SOURCE/actions/runs/$RUN_ID")
+          jq -e --arg repo "$SOURCE" --arg branch "trial/$VERSION" '
+            .status == "completed" and .conclusion == "success" and
+            .event == "workflow_dispatch" and .path == ".github/workflows/build.yml" and
+            .head_repository.full_name == $repo and .head_branch == $branch
+          ' <<< "$run" >/dev/null
+          head=$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run")
+          props=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$SOURCE/contents/gradle.properties?ref=$head")
+          code=$(sed -n 's/^carlink\.versionCode=//p' <<< "$props" | tr -d '\r')
+          name=$(sed -n 's/^carlink\.versionName=//p' <<< "$props" | tr -d '\r')
+          [[ "$code" =~ ^[1-9][0-9]{0,8}$ ]]
+          [[ "$name" == "CS75 Plus 2023 v$VERSION" ]]
+          (( code > 10069 ))
+          artifacts=$(gh api "repos/$SOURCE/actions/runs/$RUN_ID/artifacts?per_page=100")
+          artifact=$(jq -ce '[.artifacts[] | select(.name == "carlink-test-apk" and .expired == false)] | select(length == 1) | .[0]' <<< "$artifacts")
+          id=$(jq -er '.id' <<< "$artifact")
+          digest=$(jq -er '.digest | select(test("^sha256:[0-9a-f]{64}$"))' <<< "$artifact")
+          zip="$RUNNER_TEMP/carlink-artifact.zip"
+          gh api "repos/$SOURCE/actions/artifacts/$id/zip" > "$zip"
+          printf '%s  %s\n' "${digest#sha256:}" "$zip" | sha256sum -c -
+          mapfile -t entries < <(unzip -Z1 "$zip" | grep -E '\.apk$')
+          [[ "${#entries[@]}" == 1 ]]
+          [[ "${entries[0]}" =~ ^[A-Za-z0-9_./-]+\.apk$ ]]
+          mkdir -p "$RUNNER_TEMP/carlink-release"
+          apk="$RUNNER_TEMP/carlink-release/CarLink-CS75Plus2023-v$VERSION.apk"
+          unzip -p "$zip" "${entries[0]}" > "$apk"
+          test -s "$apk"
+          {
+            echo "APK=$apk"
+            echo "VERSION_CODE=$code"
+            echo "VERSION_NAME=$name"
+            echo "SOURCE_SHA=$head"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify APK signature, package, version and both ARM ABIs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          signer=$(find "$sdk/build-tools" -name apksigner -type f | sort -V | tail -1)
+          aapt=$(find "$sdk/build-tools" -name aapt -type f | sort -V | tail -1)
+          test -x "$signer"
+          test -x "$aapt"
+          certs=$("$signer" verify --print-certs "$APK")
+          mapfile -t digests < <(sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([0-9a-fA-F]{64})$/\1/p' <<< "$certs")
+          [[ "${#digests[@]}" == 1 ]]
+          [[ "${digests[0],,}" == "$EXPECTED_CERT" ]]
+          badging=$("$aapt" dump badging "$APK")
+          package=$(grep '^package:' <<< "$badging")
+          [[ "$package" == *"name='com.carlink.app.hudtest'"* ]]
+          [[ "$package" == *"versionCode='$VERSION_CODE'"* ]]
+          [[ "$package" == *"versionName='$VERSION_NAME'"* ]]
+          if grep -q '^application-debuggable' <<< "$badging"; then
+            echo "::error::Debuggable APK"; exit 1
+          fi
+          files=$(unzip -Z1 "$APK")
+          grep -qE '^lib/arm64-v8a/[^/]+\.so$' <<< "$files"
+          grep -qE '^lib/armeabi-v7a/[^/]+\.so$' <<< "$files"
+          (cd "$(dirname "$APK")"; sha256sum "$(basename "$APK")" > "$(basename "$APK").sha256"; sha256sum -c "$(basename "$APK").sha256")
+          echo "Verified $VERSION_NAME (versionCode $VERSION_CODE), source $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish only a new prerelease (explicit opt-in)
+        if: inputs.publish == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          repo="$GITHUB_REPOSITORY"
+          # Never overwrite an existing release or move an existing tag.
+          tags=$(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo "::error::Release already exists (including drafts); inspect it manually."; exit 1
+          fi
+          alltags=$(gh api --paginate "repos/$repo/tags?per_page=100" --jq '.[].name')
+          if grep -Fxq "$tag" <<< "$alltags"; then
+            echo "::error::Tag already exists; inspect it manually."; exit 1
+          fi
+          highest=$(printf '%s\n%s\n' "$tags" "$alltags" | grep -E '^v[0-9]+\.[0-9]+(\.[0-9]+)?$' | sort -V | tail -1 || true)
+          if [[ -n "$highest" && "$(printf '%s\n%s\n' "$highest" "$tag" | sort -V | tail -1)" != "$tag" ]]; then
+            echo "::error::Version is older than an existing tag or release"; exit 1
+          fi
+          notesfile="$RUNNER_TEMP/carlink-release-notes.md"
+          hash=$(cut -d' ' -f1 "$APK.sha256")
+          {
+            printf 'نسخة تجريبية للاختبار على CS75 Plus 2023 (versionCode %s).\n\n' "$VERSION_CODE"
+            if [[ -n "$NOTES" ]]; then printf '%s\n\n' "$NOTES"; fi
+            printf 'تظهر لمن فعّل «الحصول على نسخ تجريبية» في التطبيق.\n\n'
+            printf '<!-- more -->\n\n'
+            printf 'Source: https://github.com/%s/commit/%s\n\n' "$SOURCE" "$SOURCE_SHA"
+            printf 'Build: https://github.com/%s/actions/runs/%s\n\n' "$SOURCE" "$RUN_ID"
+            printf 'APK SHA-256: %s\n' "$hash"
+          } > "$notesfile"
+          # Stage both assets in a draft, then expose it only as a prerelease.
+          gh release create "$tag" "$APK" "$APK.sha256" --repo "$repo" --target "$GITHUB_SHA" --title "CarLink CS75 Plus 2023 $tag" --notes-file "$notesfile" --draft --prerelease --latest=false
+          gh release edit "$tag" --repo "$repo" --draft=false --prerelease --latest=false
+          gh release view "$tag" --repo "$repo" --json isDraft,isPrerelease,assets,url --jq '{isDraft,isPrerelease,assets:[.assets[].name],url}' > "$RUNNER_TEMP/published.json"
+          jq -e --arg apk "$(basename "$APK")" '.isDraft == false and .isPrerelease == true and (.assets | sort) == ([$apk, ($apk + ".sha256")] | sort)' "$RUNNER_TEMP/published.json" >/dev/null
+          jq -r '.url' "$RUNNER_TEMP/published.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove downloaded files
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/carlink-release" "$RUNNER_TEMP/carlink-artifact.zip" "$RUNNER_TEMP/carlink-release-notes.md"
