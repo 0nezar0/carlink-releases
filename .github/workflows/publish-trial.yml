@@ -56,7 +56,7 @@ jobs:
           run=$(gh api "repos/$SOURCE/actions/runs/$RUN_ID")
           jq -e --arg repo "$SOURCE" --arg branch "trial/$VERSION" '
             .status == "completed" and .conclusion == "success" and
-            .event == "workflow_dispatch" and .path == ".github/workflows/build.yml" and
+            (.event == "workflow_dispatch" or .event == "push") and .path == ".github/workflows/build.yml" and
             .head_repository.full_name == $repo and .head_branch == $branch
           ' <<< "$run" >/dev/null
           head=$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run")
