@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2024">
+<title>فاحص شاشة السيارة | CarLink</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f7f5;color:#153531;font:17px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:850px;margin:40px auto;padding:28px;background:#fff;border:1px solid #d8e6df;border-radius:22px;box-shadow:0 12px 36px #102a2414}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:.3em 0}h2{margin-top:1.7em;font-size:22px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#e3f1e9;color:#20654f;font-size:14px}
+p{color:#45615a}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+a.button{display:inline-block;padding:12px 18px;border-radius:12px;background:#126758;color:#fff;text-decoration:none;font-weight:700}
+a.secondary{background:#e8f1ed;color:#164d43}.section{padding:16px 0;border-top:1px solid #e4ece8}
+code{direction:ltr;unicode-bidi:embed}.en{direction:ltr;text-align:left;margin-top:32px;padding-top:20px;border-top:1px dashed #c6d7cf}
+@media(max-width:600px){main{margin:12px;padding:20px;border-radius:16px}}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">تطبيق مستقل · Android</span>
+<h1>فاحص شاشة السيارة</h1>
+<p>أداة تشخيص مستقلة عن CarLink. تجمع معلومات النظام والبلوتوث والشبكة وإصدارات التطبيقات ذات الصلة، ثم تنشئ تقريرًا شاملاً للتنزيل.</p>
+<div class="actions">
+<a class="button" href="./HeadUnitDiagnostics-v1.0.0.apk">تنزيل التطبيق APK</a>
+<a class="button secondary" href="./HeadUnitDiagnostics-v1.0.0.apk.sha256">التحقق من SHA-256</a>
+<a class="button secondary" href="./CarLinkDiagnostics-source.zip">تحميل المصدر</a>
+</div>
+<div class="section">
+<h2>طريقة تنزيل التقرير الكامل بالجوال</h2>
+<ol>
+<li>ثبّت التطبيق على شاشة السيارة وافتحه.</li>
+<li>شغّل الفحص وأنشئ التقرير؛ سيظهر QR خاص بصفحة تنزيل مؤقتة.</li>
+<li>اتصل بالجوال والشاشة بالشبكة المحلية نفسها، ثم امسح الرمز بكاميرا الجوال.</li>
+<li>تفتح صفحة في متصفح الجوال لتنزيل ملف ZIP الشامل.</li>
+</ol>
+<p>يمكن استيراد سجل CarLink يدويًا قبل إنشاء التقرير لإضافته إلى الحزمة. التطبيق لا يرسل التقرير إلى الإنترنت تلقائيًا، ولا يعدّل CarLink.</p>
+</div>
+<div class="section">
+<h2>ما الذي يجمعه؟</h2>
+<ul>
+<li>طراز الشاشة وإصدار Android والبناء ومعلومات العتاد وواجهات ABI.</li>
+<li>حالة Bluetooth وعدد الأجهزة المقترنة فقط.</li>
+<li>نوع الاتصال وعناوين IPv4 المحلية وإصدارات Android Auto وCarLink عند توفرها.</li>
+<li>ملاحظات تجربة الاتصال التي يكتبها المستخدم وسجل CarLink المستورد اختياريًا بعد تنقيح العناوين وكلمات المرور.</li>
+</ul>
+<p>لا يسحب التطبيق ملف firmware أو أقسام النظام، ولا يحتاج إلى root. صفحة QR تعمل عبر الشبكة المحلية فقط، وقد تمنعها بعض نقاط الاتصال إذا كانت تعزل الأجهزة.</p>
+</div>
+<div class="en" lang="en">
+<span class="badge">Standalone · Android</span>
+<h1>Car Head-Unit Diagnostics</h1>
+<p>A standalone utility, separate from CarLink. It collects system, Bluetooth, network, and related app details into a comprehensive downloadable report.</p>
+<div class="actions">
+<a class="button" href="./HeadUnitDiagnostics-v1.0.0.apk">Download APK</a>
+<a class="button secondary" href="./HeadUnitDiagnostics-v1.0.0.apk.sha256">Verify SHA-256</a>
+<a class="button secondary" href="./CarLinkDiagnostics-source.zip">Source project</a>
+</div>
+<h2>Download the complete report with your phone</h2>
+<ol>
+<li>Install and open the app on the car screen.</li>
+<li>Run the scan. It displays a QR code for a temporary download page.</li>
+<li>Connect the phone and head unit to the same local network, then scan the QR code.</li>
+<li>The phone browser opens a page where you can download the complete ZIP report.</li>
+</ol>
+<p>You may import a CarLink log manually before creating the report. The app does not upload data to the internet or modify CarLink. It cannot extract firmware or system partitions and does not require root. Some hotspots isolate connected devices and may block local downloads.</p>
+</div>
+</main>
+</body>
+</html>
