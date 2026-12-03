@@ -1,0 +1,12 @@
+{
+  "version": "1.7.36",
+  "channel": "experimental",
+  "sourceRepository": "0nezar0/CarLink-Changan",
+  "sourceBranch": "trial/1.7.36",
+  "sourceCommit": "8ef88a606a88903ae256e54bf677165b9bf491ac",
+  "workflowRun": "https://github.com/0nezar0/CarLink-Changan/actions/runs/47039334928",
+  "applicationId": "com.carlink.app.hudtest",
+  "versionCode": 10090,
+  "apk": "CarLink-CS75Plus2023-v1.7.36.apk",
+  "sha256": "ab7b49418541ebbf86d68aceb8a80be6037acf73bd6cb2b47507148c8286c49f"
+}
