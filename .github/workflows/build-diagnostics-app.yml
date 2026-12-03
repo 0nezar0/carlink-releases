@@ -3,7 +3,7 @@ name: Build standalone diagnostics app
 on:
   push:
     paths:
-      - 'docs/diagnostics-app/CarLinkDiagnostics-source.zip'
+      - 'standalone-diagnostics/CarLinkDiagnostics-source.zip'
       - '.github/workflows/build-diagnostics-app.yml'
   workflow_dispatch:
 
@@ -37,12 +37,12 @@ jobs:
       - name: Build APK
         run: |
           mkdir -p "$RUNNER_TEMP/diagnostics-source"
-          unzip -q docs/diagnostics-app/CarLinkDiagnostics-source.zip -d "$RUNNER_TEMP/diagnostics-source"
+          unzip -q standalone-diagnostics/CarLinkDiagnostics-source.zip -d "$RUNNER_TEMP/diagnostics-source"
           gradle --no-daemon -p "$RUNNER_TEMP/diagnostics-source/CarLinkDiagnostics" assembleDebug
-          install -D "$RUNNER_TEMP/diagnostics-source/CarLinkDiagnostics/app/build/outputs/apk/debug/app-debug.apk" docs/diagnostics-app/HeadUnitDiagnostics-v1.0.0.apk
-          (cd docs/diagnostics-app && sha256sum HeadUnitDiagnostics-v1.0.0.apk > HeadUnitDiagnostics-v1.0.0.apk.sha256)
-      - name: Publish APK and checksum to the website
+          install -D "$RUNNER_TEMP/diagnostics-source/CarLinkDiagnostics/app/build/outputs/apk/debug/app-debug.apk" standalone-diagnostics/HeadUnitDiagnostics-v1.0.0.apk
+          (cd standalone-diagnostics && sha256sum HeadUnitDiagnostics-v1.0.0.apk > HeadUnitDiagnostics-v1.0.0.apk.sha256)
+      - name: Save APK and checksum in the repository
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'Publish standalone diagnostics APK'
-          file_pattern: 'docs/diagnostics-app/HeadUnitDiagnostics-v1.0.0.apk docs/diagnostics-app/HeadUnitDiagnostics-v1.0.0.apk.sha256'
+          file_pattern: 'standalone-diagnostics/HeadUnitDiagnostics-v1.0.0.apk standalone-diagnostics/HeadUnitDiagnostics-v1.0.0.apk.sha256'
