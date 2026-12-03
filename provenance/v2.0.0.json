@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "channel": "official",
+  "sourceRepository": "0nezar0/CarLink-Changan",
+  "sourceBranch": "release/2.0.0",
+  "sourceCommit": "4071ca3bbe8f86fa050d2c51bd3895a609f8ce2b",
+  "workflowRun": "https://github.com/0nezar0/CarLink-Changan/actions/runs/47089743465",
+  "applicationId": "com.carlink.app.hudtest",
+  "versionCode": 10092,
+  "apk": "CarLink-CS75Plus2023-v2.0.0.apk",
+  "sha256": "d3a4b5030174174cdead3bc5ce3c0b745cbae5449d81add259d43d6fdd369192"
+}
