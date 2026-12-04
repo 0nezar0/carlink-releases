@@ -595,7 +595,8 @@ modal.querySelector('button').onclick=()=>modal.close();
     .then(releases=>{
       const available=releases
         .filter(release=>!release.draft)
-        .map(release=>({...release, apks:release.assets.filter(asset=>/\.apk$/i.test(asset.name))}))
+        .map(release=>({...release, apks:release.assets.filter(asset=>/\.apk$/i.test(asset.name) &&
+          (!release.prerelease || !/^archived[-_.]/i.test(asset.name)))}))
         .filter(release=>release.apks.length)
         .sort((first,second)=>Date.parse(second.published_at)-Date.parse(first.published_at));
       state.official=available.filter(release=>!release.prerelease);
