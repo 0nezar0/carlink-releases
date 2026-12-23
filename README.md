@@ -1,20 +1,20 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/carlink-mark-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/carlink-mark-light.svg">
-  <img alt="CarLink logo" src="docs/assets/carlink-mark-light.svg" width="120">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/carlink-box-mark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/carlink-box-mark-light.svg">
+  <img alt="CarLink Box logo" src="docs/assets/carlink-box-mark-light.svg" width="120">
 </picture>
 &nbsp;&nbsp;&nbsp;
 <img alt="Changan" src="docs/assets/changan-logo.png" width="120">
 
 🌐 **[الموقع الرسمي / Website](https://0nezar0.github.io/carlink-releases/)**
 
-# CarLink
+# CarLink Box
 
-**CarPlay و Android Auto في تطبيق واحد لعموم الشاشات العاملة بنظام أندرويد، مع دعم وتخصيص خاص لشاشة شانجان CS75 Plus 2023.**
+**CarPlay و Android Auto في تطبيق واحد لعموم الشاشات العاملة بنظام أندرويد، بالكيبل أو لاسلكياً أو عبر قطع AutoKit و AI Box، مع دعم وتخصيص خاص لشاشة شانجان CS75 Plus 2023.**
 
-**CarPlay and Android Auto in one app for Android car head units in general, with dedicated support and tuning for the Changan CS75 Plus 2023 head unit.**
+**CarPlay and Android Auto in one app for Android car head units in general, by cable, wirelessly or through AutoKit and AI Box adapters, with dedicated support and tuning for the Changan CS75 Plus 2023 head unit.**
 
 [![Release](https://img.shields.io/github/v/release/0nezar0/carlink-releases?label=release)](https://github.com/0nezar0/carlink-releases/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](https://github.com/F-e-n-y-x/CarLink/blob/main/LICENSE)
@@ -34,7 +34,7 @@ Open the [latest published release](https://github.com/0nezar0/carlink-releases/
 
 <div dir="rtl">
 
-ركّب CarLink على شاشة السيارة العاملة بنظام أندرويد، ووصّل جوالك بالسلك أو لاسلكياً: **الآيفون يشتغل CarPlay** و**جوال الأندرويد يشتغل Android Auto**، والتطبيق يعرف نوع الجوال لحاله.
+ركّب CarLink Box على شاشة السيارة العاملة بنظام أندرويد، ووصّل جوالك بالسلك أو لاسلكياً: **الآيفون يشتغل CarPlay** و**جوال الأندرويد يشتغل Android Auto**، والتطبيق يعرف نوع الجوال لحاله.
 
 هذه النسخة مبنية على مشروع [CarLink](https://github.com/F-e-n-y-x/CarLink) للمطوّر **F-e-n-y-x**، وتعمل على **عموم الشاشات العاملة بنظام أندرويد**، مع **دعم وتخصيص خاص لشاشة شانجان CS75 Plus 2023** (أندرويد 9 ومعالج Allwinner T7): شعار شانجان، والهامش العلوي حتى لا يختفي شيء تحت شريط حالة السيارة، وضبط الصورة بما يناسب هذه الشاشة.
 
@@ -46,21 +46,24 @@ Open the [latest published release](https://github.com/0nezar0/carlink-releases/
     <td width="50%"><a href="docs/screenshots/settings-main-ar.png"><img src="docs/screenshots/settings-main-ar.png" alt="الإعدادات"></a></td>
   </tr>
   <tr>
-    <td><a href="docs/screenshots/language-picker-ar.png"><img src="docs/screenshots/language-picker-ar.png" alt="اختيار اللغة"></a></td>
-    <td><a href="docs/screenshots/connection-status-ar.png"><img src="docs/screenshots/connection-status-ar.png" alt="حالة الاتصال"></a></td>
+    <td width="50%"><a href="docs/screenshots/settings-boxes-ar.png"><img src="docs/screenshots/settings-boxes-ar.png" alt="دعم القطع"></a></td>
+    <td width="50%"><a href="docs/screenshots/box-panel-ar.png"><img src="docs/screenshots/box-panel-ar.png" alt="نافذة الزر العائم للقطعة"></a></td>
   </tr>
   <tr>
-    <td><a href="docs/screenshots/car-picker-ar.png"><img src="docs/screenshots/car-picker-ar.png" alt="اختيار السيارة"></a></td>
-    <td><a href="docs/screenshots/settings-display-ar.png"><img src="docs/screenshots/settings-display-ar.png" alt="الشاشة والهامش العلوي"></a></td>
+    <td width="50%"><a href="docs/screenshots/box-size-ar.png"><img src="docs/screenshots/box-size-ar.png" alt="حجم الواجهة عبر القطعة و«طبّق الآن»"></a></td>
+    <td width="50%"><a href="docs/screenshots/settings-connection-ar.png"><img src="docs/screenshots/settings-connection-ar.png" alt="إعدادات الاتصال"></a></td>
   </tr>
 </table>
 
 <div dir="rtl">
 
-الصور من محاكي أندرويد 9 بواجهة الوضع الليلي واللغة العربية، مو من السيارة.
+الصور من التطبيق بواجهة الوضع الليلي واللغة العربية على مقاس شاشة CS75 (1920×720)، مو من السيارة.
 
 ## الميزات
 
+- **جديد في 2.5، دعم القطع اللاسلكية:** تبويب «دعم القطع» في الإعدادات لقطعة AutoKit (مثل Carlinkit CPC200-CCPA) وقطعة AI Box: التشغيل، والصورة، وصوت المكالمات، واسم شبكة القطعة، وإصدار برنامجها. وزر عائم فوق CarPlay و Android Auto فيه الوضع الليلي، والحجم، والتعتيم، وقطع الاتصال. وحجم الواجهة عبر القطعة تلقائي، ويتطبّق فوراً بـ «طبّق الآن» (القطعة تعيد التشغيل خلال 30 ثانية تقريباً).
+- **جديد في 2.5، الاسم:** صار اسم التطبيق CarLink Box بأيقونة جديدة، والجوال يشوف الاسم CarLink مثل قبل.
+- **أزرار المقود والأغنية بعد المكالمة:** التالي والسابق والتشغيل والإيقاف تشتغل في CarPlay و Android Auto، والأغنية ترجع تشتغل بعد المكالمة أو البحث الصوتي.
 - **CarPlay و Android Auto معاً:** بالسلك أو لاسلكياً، والتطبيق يعرف الآيفون من الأندرويد بدون ما تختار.
 - **لعموم شاشات أندرويد، مع تخصيص لشانجان CS75 Plus 2023:** يعمل على شاشات السيارات العاملة بنظام أندرويد عموماً. وإذا اخترت شانجان: شعارها على زر الرجوع للسيارة في CarPlay وفي الإعدادات › السيارة، وهامش علوي 48 بكسل لـ CarPlay و Android Auto وشاشات CarLink حتى لا يختفي شيء تحت شريط حالة السيارة. باقي السيارات (أو بدون اختيار ماركة): أيقونة السيارة الافتراضية بدون شعار ماركة.
 - **التشغيل مع السيارة:** يفتح مع تشغيل الشاشة، ويتصل بآخر جوال، ويجرّب أول الطريقة اللي نجحت آخر مرة.
@@ -84,12 +87,14 @@ Open the [latest published release](https://github.com/0nezar0/carlink-releases/
 3. بعد التثبيت، حدّث من داخل التطبيق: **الإعدادات › حول › التحقق من التحديثات**.
 4. إذا تبي تجرب النسخ التجريبية قبل الإصدار المستقر، فعّل **الإعدادات › حول › الحصول على نسخ تجريبية**.
 
-الإصدار الحالي: [CS75 Plus 2023 v1.6.6 (تجريبي)](https://github.com/0nezar0/carlink-releases/releases/tag/v1.6.6). كل النسخ في [صفحة الإصدارات](https://github.com/0nezar0/carlink-releases/releases).
+الإصدار الرسمي الحالي: [v2.5.0](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.0)، والتجريبي: [CarLink Box v2.5.2](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.2). كل النسخ في [صفحة الإصدارات](https://github.com/0nezar0/carlink-releases/releases).
 
 ## الجديد
 
 | النسخة | الجديد |
 |---|---|
+| [CarLink Box v2.5.2](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.2) (تجريبي) | الاسم والأيقونة الجديدة، وتبويب دعم القطع (AutoKit و AI Box)، والزر العائم للقطعة، و«طبّق الآن» لحجم الواجهة، وحجم تلقائي، وإصلاح تعليق صورة CarPlay بعد إعادة فتح القطعة واختفاء التكسّر خلال ثوانٍ. |
+| [CS75 Plus 2023 v2.5.0](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.0) | الإصدار الرسمي: أزرار المقود في CarPlay و Android Auto، ورجوع الأغنية بعد المكالمة، واتصال ذكي لكل جوال، وتقرير تشخيص كامل. |
 | [CS75 Plus 2023 v1.6.6](https://github.com/0nezar0/carlink-releases/releases/tag/v1.6.6) (تجريبي) | مبني على CarLink 1.0.18: شريط التنقّل بالسحب من الحافتين وزر التطبيقات المثبّتة والهامش العلوي لكل السيارات (اختيار مستقل لكل ماركة)، واللمس على الحافة يوصل للتطبيق تحت، والشريط يختفي أثناء CarPlay وAndroid Auto، ونقطة اتصال السيارة تختار IPv4 أو IPv4 مع IPv6 تلقائياً، وتحسين صفحة حول التطبيق والترجمات. |
 | [CS75 Plus 2023 v1.6.5](https://github.com/0nezar0/carlink-releases/releases/tag/v1.6.5) | الإصدار العام السابق: الهامش العلوي مطفي افتراضياً لشانجان CS75، وحوار إخفاء شريط الإشعارات عند اختيار السيارة، وقائمة كاملة للتطبيقات، والوضع الداكن والصوت عبر Bluetooth افتراضياً، وبلاغات المشاكل وبريد الدعم لهذه النسخة. ويشمل إصلاح نقطة اتصال السيارة IPv4 فقط من v1.6.4. |
 | [CS75 Plus 2023 v1.5](https://github.com/0nezar0/carlink-releases/releases/tag/v1.5) (تجريبي) | إصدار تجريبي يشمل لغات التطبيق وصفحة حالة الاتصال، والتحديث من داخل التطبيق مع خيار النسخ التجريبية. |
@@ -120,12 +125,15 @@ CarPlay علامة تجارية لـ Apple، و Android Auto علامة تجار
 
 ## English
 
-Install CarLink on an **Android car head unit** and connect your phone by cable or wirelessly: an **iPhone gets CarPlay**, an **Android phone gets Android Auto**, detected automatically.
+Install CarLink Box on an **Android car head unit** and connect your phone by cable or wirelessly: an **iPhone gets CarPlay**, an **Android phone gets Android Auto**, detected automatically.
 
 This build is based on [CarLink](https://github.com/F-e-n-y-x/CarLink) by **F-e-n-y-x**. It is meant for **Android car head units in general**, with **dedicated support and tuning for the Changan CS75 Plus 2023 head unit** (Android 9, Allwinner T7): the Changan logo, a top margin so nothing hides under the car's status bar, and picture defaults that suit this screen.
 
 ### Features
 
+- **New in 2.5, wireless adapter support:** a Box support tab in Settings for AutoKit adapters (such as the Carlinkit CPC200-CCPA) and AI Box: start, picture, call sound, the adapter's Wi-Fi name and software version. A floating button over CarPlay and Android Auto offers night mode, size, dimmer and disconnect. The interface size through the adapter is automatic and applies at once with Apply now (the adapter restarts in about 30 seconds).
+- **New in 2.5, the name:** the app is now CarLink Box with a new icon; phones still see the name CarLink.
+- **Steering-wheel keys and music after calls:** next, previous, play and pause work in CarPlay and Android Auto, and music resumes after a call or a voice search.
 - **CarPlay and Android Auto in one app**, wired or wireless, with automatic phone detection.
 - **For Android head units in general, with special Changan CS75 Plus 2023 support:** choose Changan for its logo on CarPlay's back-to-car button and in Settings › Car, plus a 48 px top margin for CarPlay, Android Auto and CarLink. Other cars, or no brand, get the default car icon.
 - **Starts with the car:** opens when the screen turns on, reconnects the last phone and tries the path that worked last time first.
@@ -146,7 +154,7 @@ This build is based on [CarLink](https://github.com/F-e-n-y-x/CarLink) by **F-e-
 3. Later updates can be installed from **Settings › About › Check for updates**.
 4. To receive test builds, turn on **Settings › About › Get test versions**.
 
-The current release is [CS75 Plus 2023 v1.6.6 (test)](https://github.com/0nezar0/carlink-releases/releases/tag/v1.6.6). All builds are on the [releases page](https://github.com/0nezar0/carlink-releases/releases).
+The current official release is [v2.5.0](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.0), and the test version is [CarLink Box v2.5.2](https://github.com/0nezar0/carlink-releases/releases/tag/v2.5.2). All builds are on the [releases page](https://github.com/0nezar0/carlink-releases/releases).
 
 ### Contact
 
