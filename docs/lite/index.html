@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2024">
+<title>CarLink Box Lite | كارلينك للشاشات القديمة</title>
+<meta name="description" content="CarPlay وAndroid Auto لشاشات السيارات القديمة، من أندرويد 4.4 إلى ما قبل 7.1. CarPlay and Android Auto for older Android head units.">
+<link rel="icon" href="img/mark-light.svg" type="image/svg+xml">
+<style>
+:root{--ink:#10282a;--muted:#546b69;--mint:#57e2bf;--green:#137661;--line:#dce9e4;--paper:#f3f7f5;--deep:#0b2024}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 Tahoma,Arial,sans-serif}
+html[lang=ar] [lang=en],html[lang=en] [lang=ar]{display:none!important}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:3px solid #f2aa55;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:#081b1f;color:#e4faf3}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;color:#fff;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px}
+header .off{color:#bfe3d8;padding:10px 4px}
+.lang button{min-height:44px;padding:0 16px;border:1px solid #355056;border-radius:10px;background:#0f2c31;color:#e4faf3;font:inherit;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(125deg,#08191e,#0d282b 60%,#123a38);color:#e8f6f2;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
+h1{margin:0 0 14px;font-size:clamp(34px,5vw,54px);line-height:1.2;color:#fff}
+.lead{margin:0 0 22px;max-width:44ch;font-size:19px;color:#d3e6e1}
+.hero img{border:1px solid #2f5558;border-radius:16px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border-radius:12px;background:var(--mint);color:#06352d;font-weight:700;text-decoration:none}
+.button:hover{background:#7cecd0}
+.state{margin:12px 0 0;font-size:15px;color:#b4cbc5}
+.state a,.which a{color:#8af0d4}
+section{padding:52px 0}
+h2{margin:0 0 20px;font-size:clamp(26px,3.4vw,36px);line-height:1.3}
+.which{background:#143238;color:#e8f6f2;padding:20px 0}
+.which p{margin:0}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px;margin:0}
+.list dt{font-weight:700;font-size:18px}
+.list dd{margin:2px 0 0;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shots figure{margin:0}
+.shots img{border-radius:12px;border:1px solid #20474a}
+.shots figcaption{margin-top:8px;font-size:15px}
+.alt{background:#fff;border-block:1px solid var(--line)}
+ol{margin:0;padding-inline-start:1.5em;max-width:68ch}
+ol li{margin-bottom:12px;padding-inline-start:6px}
+ol li::marker{font-weight:700;color:var(--green)}
+.note{margin:20px 0 0;max-width:72ch;color:var(--muted);font-size:16px}
+footer{background:#08191d;color:#bdd0cb;padding:28px 0;font-size:15px}
+footer p{margin:0 0 8px;max-width:86ch}
+.nb{white-space:nowrap}
+footer a{color:#8af0d4}
+@media(max-width:780px){
+.hero{padding:34px 0 40px}
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+.list,.shots{grid-template-columns:minmax(0,1fr)}
+section{padding:38px 0}
+.button{width:100%}
+}
+@media(max-width:430px){.brand{font-size:16px;gap:7px}.brand img{width:28px;height:28px}header .wrap{gap:8px}header .off{font-size:13px;line-height:1.4;text-align:center}.lang button{padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="img/mark-dark.svg" alt=""><bdi>CarLink Box Lite</bdi></a>
+<a class="off" href="../"><span lang="ar">النسخة الرسمية</span><span lang="en">Official edition</span></a>
+<div class="lang"><button type="button" id="lang"><span lang="ar"><bdi>English</bdi></span><span lang="en"><bdi>عربي</bdi></span></button></div>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1><span lang="ar">CarPlay و Android Auto لشاشتك القديمة</span><span lang="en">CarPlay and Android Auto for your older screen</span></h1>
+<p class="lead"><span lang="ar">CarLink Box Lite يشتغل على شاشات السيارات من أندرويد 4.4 إلى ما قبل 7.1، بالسلك أو لاسلكياً، وبقطعة أو بدونها.</span><span lang="en">CarLink Box Lite runs on car head units from Android 4.4 up to, but not including, 7.1: by cable or wirelessly, with an adapter or without one.</span></p>
+<a class="button" id="download" href="https://github.com/0nezar0/carlink-releases/releases"><span lang="ar">تنزيل النسخة التجريبية</span><span lang="en">Download the test version</span></a>
+<p class="state" id="state" aria-live="polite"><span lang="ar">يفتح صفحة الإصدارات على GitHub.</span><span lang="en">Opens the releases page on GitHub.</span></p>
+</div>
+<div><img lang="ar" src="img/home-ar.webp" width="1536" height="900" alt="الشاشة الرئيسية في CarLink Box Lite"><img lang="en" src="img/home-en.webp" width="1536" height="900" alt="The Home screen of CarLink Box Lite"></div>
+</div></div>
+<div class="which"><div class="wrap"><p><span lang="ar">شاشتك أندرويد 7.1 أو أحدث؟ الأنسب لك <a href="../">CarLink Box الرسمي</a>. تعرف الإصدار من إعدادات الشاشة › حول الجهاز.</span><span lang="en">Is your head unit on Android 7.1 or newer? The <a href="../">official CarLink Box</a> suits it better. The version is in the head unit's Settings › About.</span></p></div></div>
+
+<section><div class="wrap">
+<h2><span lang="ar">وش تقدر تسوي فيه</span><span lang="en">What it does</span></h2>
+<dl class="list">
+<div><dt><span lang="ar">الآيفون والأندرويد</span><span lang="en">iPhone and Android</span></dt><dd><span lang="ar">الآيفون يشتغل CarPlay، وجوال الأندرويد يشتغل Android Auto. التطبيق يعرف نوع الجوال لحاله.</span><span lang="en">An iPhone gets CarPlay and an Android phone gets Android Auto. The app tells them apart by itself.</span></dd></div>
+<div><dt><span lang="ar">القطع اللاسلكية</span><span lang="en">Wireless adapters</span></dt><dd><span lang="ar">AutoKit (مثل Carlinkit CPC200) بدون تطبيقها، و AI Box.</span><span lang="en">AutoKit (such as the Carlinkit CPC200) without its own app, and AI Box.</span></dd></div>
+<div><dt><span lang="ar">شانجان ومثيلاتها</span><span lang="en">Changan and similar cars</span></dt><dd><span lang="ar">إخفاء شريط الحالة العائم في الأنظمة اللي تدعمه، وشريط تنقّل يفتح بالسحب من حافة الشاشة.</span><span lang="en">Hides the floating status bar on systems that support it, and opens a navigation bar with a swipe from the edge.</span></dd></div>
+<div><dt><span lang="ar">النافذة العائمة</span><span lang="en">Floating panel</span></dt><dd><span lang="ar">تبديل الجوال، والتعتيم، وحجم الواجهة، بدون ما تطلع من الخرائط.</span><span lang="en">Change phone, dim the screen or resize the interface without leaving the map.</span></dd></div>
+</dl>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span lang="ar">من داخل التطبيق</span><span lang="en">Inside the app</span></h2>
+<div class="shots">
+<figure><img lang="ar" src="img/android-auto-ar.webp" width="1536" height="900" loading="lazy" alt="شاشة انتظار Android Auto"><img lang="en" src="img/android-auto-en.webp" width="1536" height="900" loading="lazy" alt="Waiting for Android Auto"><figcaption><span lang="ar">بدء Android Auto</span><span lang="en">Starting Android Auto</span></figcaption></figure>
+<figure><img lang="ar" src="img/settings-ar.webp" width="1536" height="900" loading="lazy" alt="الإعدادات"><img lang="en" src="img/settings-en.webp" width="1536" height="900" loading="lazy" alt="Settings"><figcaption><span lang="ar">الإعدادات</span><span lang="en">Settings</span></figcaption></figure>
+<figure><img lang="ar" src="img/changan-ar.webp" width="1536" height="900" loading="lazy" alt="مزايا شانجان ومثيلاتها"><img lang="en" src="img/changan-en.webp" width="1536" height="900" loading="lazy" alt="Features for Changan and similar cars"><figcaption><span lang="ar">مزايا شانجان ومثيلاتها</span><span lang="en">Features for Changan and similar cars</span></figcaption></figure>
+</div>
+<p class="note"><span lang="ar">الصور من اختبارات التطبيق على الكمبيوتر، مو من السيارة.</span><span lang="en">The pictures come from the app's tests on a computer, not from a car.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2><span lang="ar">التثبيت</span><span lang="en">Install</span></h2>
+<ol lang="ar">
+<li>نزّل ملف APK وانقله إلى شاشة السيارة، مو الجوال، بذاكرة USB مثلاً.</li>
+<li>افتحه من مدير الملفات وثبّته. اسمح بالمصادر غير المعروفة إذا طلبت الشاشة.</li>
+<li>افتح CarLink Box Lite وجاوب على أسئلة أول تشغيل.</li>
+<li>ابدأ بالسلك لأنه الأضمن، وبعده جرّب اللاسلكي أو القطعة.</li>
+</ol>
+<ol lang="en">
+<li>Download the APK and copy it to the head unit, not the phone, for example on a USB stick.</li>
+<li>Open it in the file manager and install it. Allow unknown sources if the head unit asks.</li>
+<li>Open CarLink Box Lite and answer the first-run questions.</li>
+<li>Start with the cable, the safest way, then try wireless or an adapter.</li>
+</ol>
+<p class="note"><span lang="ar">هذي نسخة تجريبية ما انجرّبت على شاشة سيارة للحين، وبعض المزايا تعتمد على إصدار الشاشة وقطعها. إذا واجهتك مشكلة، <a href="https://github.com/0nezar0/carlink-releases/issues">اكتبها في GitHub</a> مع نوع الشاشة وإصدار الأندرويد.</span><span lang="en">This is a test version that has not been tried on a car screen yet, and some features depend on the head unit's Android version and hardware. If something goes wrong, <a href="https://github.com/0nezar0/carlink-releases/issues">report it on GitHub</a> with the head unit and its Android version.</span></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p><span lang="ar">المطوّر: نزار الحازمي. مبني على DiPlay-Legacy-Android 0.4.25، والواجهة من تطبيق CarLink للمطوّر <bdi class="nb">F-e-n-y-x</bdi>. <a href="https://github.com/0nezar0/CarLink-Changan/tree/legacy/android-4.4">الكود المصدري والرخص</a></span><span lang="en">Developer: Nezar Alhazmi. Built on DiPlay-Legacy-Android 0.4.25, with the interface of CarLink by <bdi class="nb">F-e-n-y-x</bdi>. <a href="https://github.com/0nezar0/CarLink-Changan/tree/legacy/android-4.4">Source code and licences</a></span></p>
+<p><span lang="ar">غير معتمد من Apple أو Google ولا علاقة له بهما. CarPlay علامة تجارية لشركة Apple Inc.، و Android Auto علامة تجارية لشركة Google LLC.</span><span lang="en">Not certified by, or connected with, Apple or Google. CarPlay is a trademark of Apple Inc. and Android Auto is a trademark of Google LLC.</span></p>
+</div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'CarLink Box Lite | كارلينك للشاشات القديمة':'CarLink Box Lite | for older head units'}
+  if(/[?&]lang=en\b/.test(location.search))set('en');
+  document.getElementById('lang').onclick=function(){set(root.lang==='ar'?'en':'ar')};
+  // The newest release tagged lite-…; without one the button keeps opening the releases page.
+  var repo='0nezar0/carlink-releases';
+  if(!window.fetch)return;
+  fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){return r.ok?r.json():[]}).then(function(list){
+    var found=list.filter(function(r){return !r.draft&&/^lite-\d+$/.test(r.tag_name)}).sort(function(a,b){return b.tag_name.slice(5)-a.tag_name.slice(5)})[0];
+    var apk=found&&found.assets.filter(function(a){return /\.apk$/i.test(a.name)&&a.browser_download_url.indexOf('https://github.com/'+repo+'/releases/download/')===0})[0];
+    var state=document.getElementById('state').children;
+    if(!apk){state[0].textContent='ملف التثبيت ما انتشر للحين. الزر يفتح صفحة الإصدارات.';state[1].textContent='The install file is not published yet. The button opens the releases page.';return}
+    document.getElementById('download').href=apk.browser_download_url;
+    var build=found.tag_name.slice(5),mb=Math.round(apk.size/1e6);
+    state[0].textContent='البناء '+build+' · '+mb+' ميجابايت';state[1].textContent='Build '+build+' · '+mb+' MB';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
