@@ -30,6 +30,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,54px);line-height:1.2;color:#fff}
 .hero img{border:1px solid #2f5558;border-radius:16px}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border-radius:12px;background:var(--mint);color:#06352d;font-weight:700;text-decoration:none}
 .button:hover{background:#7cecd0}
+.button[aria-disabled="true"]{background:#536665;color:#e4eeeb;cursor:not-allowed}
 .state{margin:12px 0 0;font-size:15px;color:#b4cbc5}
 .state a,.which a{color:#8af0d4}
 section{padding:52px 0}
@@ -74,8 +75,8 @@ section{padding:38px 0}
 <div>
 <h1><span lang="ar">CarPlay و Android Auto لشاشتك القديمة</span><span lang="en">CarPlay and Android Auto for your older screen</span></h1>
 <p class="lead"><span lang="ar">CarLink Box Lite يشتغل على شاشات السيارات من أندرويد 4.4 إلى ما قبل 7.1، بالسلك أو لاسلكياً، وبقطعة أو بدونها.</span><span lang="en">CarLink Box Lite runs on car head units from Android 4.4 up to, but not including, 7.1: by cable or wirelessly, with an adapter or without one.</span></p>
-<a class="button" id="download" href="https://github.com/0nezar0/carlink-releases/releases"><span lang="ar">تنزيل النسخة التجريبية</span><span lang="en">Download the test version</span></a>
-<p class="state" id="state" aria-live="polite"><span lang="ar">يفتح صفحة الإصدارات على GitHub.</span><span lang="en">Opens the releases page on GitHub.</span></p>
+<a class="button" id="download" aria-disabled="true"><span lang="ar">تنزيل النسخة التجريبية</span><span lang="en">Download the test version</span></a>
+<p class="state" id="state" aria-live="polite"><span lang="ar">جارٍ التحقق من إصدارات Lite المنشورة…</span><span lang="en">Checking published Lite releases…</span></p>
 </div>
 <div><img lang="ar" src="img/home-ar.webp" width="1536" height="900" alt="الشاشة الرئيسية في CarLink Box Lite"><img lang="en" src="img/home-en.webp" width="1536" height="900" alt="The Home screen of CarLink Box Lite"></div>
 </div></div>
@@ -128,18 +129,31 @@ section{padding:38px 0}
   function set(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'CarLink Box Lite | كارلينك للشاشات القديمة':'CarLink Box Lite | for older head units'}
   if(/[?&]lang=en\b/.test(location.search))set('en');
   document.getElementById('lang').onclick=function(){set(root.lang==='ar'?'en':'ar')};
-  // The newest release tagged lite-…; without one the button keeps opening the releases page.
+  // CarLink Box Lite uses only its own numbered release and matching APK. Never fall back to the main editions.
   var repo='0nezar0/carlink-releases';
-  if(!window.fetch)return;
-  fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){return r.ok?r.json():[]}).then(function(list){
-    var found=list.filter(function(r){return !r.draft&&/^lite-\d+$/.test(r.tag_name)}).sort(function(a,b){return b.tag_name.slice(5)-a.tag_name.slice(5)})[0];
-    var apk=found&&found.assets.filter(function(a){return /\.apk$/i.test(a.name)&&a.browser_download_url.indexOf('https://github.com/'+repo+'/releases/download/')===0})[0];
-    var state=document.getElementById('state').children;
-    if(!apk){state[0].textContent='ملف التثبيت ما انتشر للحين. الزر يفتح صفحة الإصدارات.';state[1].textContent='The install file is not published yet. The button opens the releases page.';return}
-    document.getElementById('download').href=apk.browser_download_url;
-    var build=found.tag_name.slice(5),mb=Math.round(apk.size/1e6);
-    state[0].textContent='البناء '+build+' · '+mb+' ميجابايت';state[1].textContent='Build '+build+' · '+mb+' MB';
-  }).catch(function(){});
+  var button=document.getElementById('download'),state=document.getElementById('state').children;
+  function unavailable(ar,en){button.removeAttribute('href');button.setAttribute('aria-disabled','true');state[0].textContent=ar;state[1].textContent=en}
+  function failed(){unavailable('تعذّر التحقق من إصدارات Lite الآن. حاول لاحقًا.','Unable to check Lite releases. Please try again later.')}
+  if(!window.fetch){failed();return}
+  fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  }).then(function(list){
+    var candidates=list.filter(function(r){return !r.draft&&/^lite-\d+$/.test(r.tag_name)}).sort(function(a,b){return b.tag_name.slice(5)-a.tag_name.slice(5)});
+    for(var i=0;i<candidates.length;i++){
+      var found=candidates[i],build=found.tag_name.slice(5);
+      var filename='CarLinkBoxLite-Android4.4-'+build+'.apk';
+      var url='https://github.com/'+repo+'/releases/download/'+found.tag_name+'/'+filename;
+      var apk=(found.assets||[]).filter(function(a){return a.name===filename&&a.browser_download_url===url})[0];
+      if(!apk)continue;
+      button.href=apk.browser_download_url;
+      button.removeAttribute('aria-disabled');
+      var mb=Math.round(apk.size/1e6);
+      state[0].textContent='البناء '+build+' · '+mb+' ميجابايت';state[1].textContent='Build '+build+' · '+mb+' MB';
+      return;
+    }
+    unavailable('لا توجد نسخة Lite منشورة حاليًا.','No Lite release is published yet.');
+  }).catch(failed);
 })();
 </script>
 </body>
