@@ -75,8 +75,10 @@ section{padding:38px 0}
 <div>
 <h1><span lang="ar">CarPlay و Android Auto لشاشتك القديمة</span><span lang="en">CarPlay and Android Auto for your older screen</span></h1>
 <p class="lead"><span lang="ar">CarLink Box Lite يشتغل على شاشات السيارات من أندرويد 4.4 إلى ما قبل 7.1، بالسلك أو لاسلكياً، وبقطعة أو بدونها.</span><span lang="en">CarLink Box Lite runs on car head units from Android 4.4 up to, but not including, 7.1: by cable or wirelessly, with an adapter or without one.</span></p>
-<a class="button" id="download" aria-disabled="true"><span lang="ar">تنزيل أول إصدار 1.0.0</span><span lang="en">Download the first release 1.0.0</span></a>
-<p class="state" id="state" aria-live="polite"><span lang="ar">جارٍ التحقق من إصدارات Lite المنشورة…</span><span lang="en">Checking published Lite releases…</span></p>
+<a class="button" id="download" href="https://github.com/0nezar0/carlink-releases/releases/download/lite-19015/CarLinkBoxLite-Android4.4-19015.apk"><span lang="ar">تنزيل النسخة المخففة</span><span lang="en">Download Lite</span></a>
+<p class="state" id="state" aria-live="polite"><span lang="ar">البناء 19015 · الإصدار 1.0.0</span><span lang="en">Build 19015 · Version 1.0.0</span></p>
+<p class="state"><a id="release-notes" href="https://github.com/0nezar0/carlink-releases/releases/tag/lite-19015"><span lang="ar">تفاصيل الإصدار</span><span lang="en">Release notes</span></a> · <a id="checksum" href="https://github.com/0nezar0/carlink-releases/releases/download/lite-19015/CarLinkBoxLite-Android4.4-19015.apk.sha256"><span lang="ar">رمز التحقق SHA-256</span><span lang="en">SHA-256 checksum</span></a></p>
+<p class="state"><span lang="ar">إذا تعذّر التنزيل من الشاشة القديمة، نزّل الملف على الجوال أو الكمبيوتر وانقله إلى الشاشة عبر USB.</span><span lang="en">If the old head unit cannot download the file, download it on a phone or computer and transfer it via USB.</span></p>
 </div>
 <div><img lang="ar" src="img/home-ar.webp" width="1536" height="900" alt="الشاشة الرئيسية في CarLink Box Lite"><img lang="en" src="img/home-en.webp" width="1536" height="900" alt="The Home screen of CarLink Box Lite"></div>
 </div></div>
@@ -126,14 +128,16 @@ section{padding:38px 0}
 <script>
 (function(){
   var root=document.documentElement;
-  function set(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'CarLink Box Lite | كارلينك للشاشات القديمة':'CarLink Box Lite | for older head units';try{localStorage.setItem('carlink-lang',l)}catch(e){}document.querySelectorAll('a[data-local]').forEach(function(a){var u=new URL(a.getAttribute('data-local'),location.href);u.searchParams.set('lang',l);a.href=u.href})}
+  function set(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'CarLink Box Lite | كارلينك للشاشات القديمة':'CarLink Box Lite | for older head units';try{localStorage.setItem('carlink-lang',l)}catch(e){}var links=document.querySelectorAll('a[data-local]');for(var i=0;i<links.length;i++){links[i].href=links[i].getAttribute('data-local')+'?lang='+l}}
   var p=/[?&]lang=(ar|en)(?:&|$)/.exec(location.search),l='ar';if(p)l=p[1];else try{l=localStorage.getItem('carlink-lang')==='en'?'en':'ar'}catch(e){}set(l);
   document.getElementById('lang').onclick=function(){set(root.lang==='ar'?'en':'ar');try{var u=new URL(location.href);u.searchParams.set('lang',root.lang);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}};
   // CarLink Box Lite uses only its own numbered release and matching APK. Never fall back to the main editions.
   var repo='0nezar0/carlink-releases';
   var button=document.getElementById('download'),state=document.getElementById('state').children;
-  function unavailable(ar,en){button.removeAttribute('href');button.setAttribute('aria-disabled','true');state[0].textContent=ar;state[1].textContent=en}
-  function failed(){unavailable('تعذّر التحقق من إصدارات Lite الآن. حاول لاحقًا.','Unable to check Lite releases. Please try again later.')}
+  var notes=document.getElementById('release-notes'),checksum=document.getElementById('checksum');
+  function unavailable(ar,en){button.removeAttribute('href');button.setAttribute('aria-disabled','true');notes.removeAttribute('href');checksum.removeAttribute('href');state[0].textContent=ar;state[1].textContent=en}
+  // The static, verified Lite APK remains usable without JavaScript, Fetch, or the releases API.
+  function failed(){state[0].textContent='البناء 19015 · رابط مباشر؛ تعذّر التحقق من التحديثات';state[1].textContent='Build 19015 · direct link; unable to check updates'}
   if(!window.fetch){failed();return}
   fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100').then(function(r){
     if(!r.ok)throw new Error(r.status);
@@ -148,6 +152,9 @@ section{padding:38px 0}
       if(!apk)continue;
       button.href=apk.browser_download_url;
       button.removeAttribute('aria-disabled');
+      notes.href='https://github.com/'+repo+'/releases/tag/'+found.tag_name;
+      var digest=(found.assets||[]).filter(function(a){return a.name===filename+'.sha256'&&a.browser_download_url===url+'.sha256'})[0];
+      if(digest){checksum.href=digest.browser_download_url;}else{checksum.removeAttribute('href');}
       var mb=Math.round(apk.size/1e6);
       state[0].textContent='البناء '+build+' · '+mb+' ميجابايت';state[1].textContent='Build '+build+' · '+mb+' MB';
       return;
